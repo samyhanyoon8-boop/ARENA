@@ -228,7 +228,7 @@ function showWinner(winner) {
     `
     🎉 <strong>${winner}</strong>
     <br>
-    مبروك! ربحت 200 كوين 🪙
+    !  يلا يانحس
     `;
 
 
