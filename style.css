@@ -431,3 +431,45 @@ button:hover {
   }
 
 }
+.player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #111;
+  padding: 9px 12px;
+
+  margin: 5px 0;
+
+  border-radius: 8px;
+
+  border-right: 3px solid #e00000;
+
+  color: white;
+}
+
+.delete-btn {
+  width: 35px;
+  height: 32px;
+
+  padding: 0;
+  margin: 0;
+
+  background: #c40000;
+
+  border: 1px solid #ff3333;
+
+  border-radius: 7px;
+
+  font-size: 15px;
+
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #ff0000;
+
+  transform: scale(1.08);
+
+  box-shadow: 0 0 12px #ff0000;
+}
