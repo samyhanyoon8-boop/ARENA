@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arena X Roulette</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="arena-title">
+      <div class="red-glow"></div>
+      <h1>ARENA X</h1>
+      <div class="subtitle">ROULETTE</div>
+    </div>
+
+    <div class="roulette-area">
+      <div class="pointer">▼</div>
+
+      <div id="wheel" class="wheel">
+        <div class="center">AX</div>
+      </div>
+    </div>
+
+    <div class="controls">
+
+      <input
+        id="playerName"
+        type="text"
+        placeholder="اكتب اسم اللاعب"
+        onkeydown="if(event.key === 'Enter') addPlayer()"
+      >
+
+      <button onclick="addPlayer()">إضافة لاعب</button>
+
+      <div id="players"></div>
+
+      <button class="spin-btn" onclick="spin()">
+        🎯 ابدأ الروليت
+      </button>
+
+    </div>
+
+  </div>
+
+  <div id="popup" class="popup">
+
+    <div class="popup-content">
+
+      <div class="trophy">🏆</div>
+
+      <h2>مبروك!</h2>
+
+      <p id="winnerText"></p>
+
+      <div class="coins">
+        +200 🪙 COINS
+      </div>
+
+      <button onclick="closePopup()">
+        استمرار
+      </button>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
