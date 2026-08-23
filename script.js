@@ -1,89 +1,69 @@
 let players = [];
-
 let rotation = 0;
-
 let spinning = false;
 
-
-/* ألوان مختلفة لكل خانة */
-
+// ألوان مختلفة لكل لاعب - بدون أزرق
 const wheelColors = [
-  "#e63946",
-  "#f4a261",
-  "#2a9d8f",
-  "#9b5de5",
-  "#f72585",
-  "#7209b7",
-  "#fb8500",
-  "#06d6a0",
-  "#ef476f",
-  "#8338ec",
-  "#ff006e",
-  "#118ab2"
+  "#e53935",
+  "#ff8f00",
+  "#8e24aa",
+  "#43a047",
+  "#f4511e",
+  "#d81b60",
+  "#6d4c41",
+  "#00897b",
+  "#c0ca33",
+  "#5e35b1"
 ];
 
 
+// إضافة لاعب
 function addPlayer() {
 
-  const input =
-    document.getElementById("playerName");
-
-  const name =
-    input.value.trim();
-
+  const input = document.getElementById("playerName");
+  const name = input.value.trim();
 
   if (name === "") {
-
     alert("اكتب اسم اللاعب أولاً!");
-
     return;
   }
-
 
   if (players.includes(name)) {
-
     alert("اللاعب ده موجود بالفعل!");
-
     return;
   }
-
 
   players.push(name);
 
   input.value = "";
 
-
   displayPlayers();
-
   updateWheel();
-
 }
 
 
-/* عرض اللاعبين تحت الروليت */
-
+// عرض اللاعبين
 function displayPlayers() {
 
-  const container =
-    document.getElementById("players");
-
+  const container = document.getElementById("players");
 
   container.innerHTML = "";
 
-
   players.forEach((player, index) => {
 
-    const div =
-      document.createElement("div");
+    const div = document.createElement("div");
 
+    div.className = "player";
 
-    div.className =
-      "player";
+    div.innerHTML = `
+      <span>${index + 1} - ${player}</span>
 
-
-    div.innerHTML =
-      `${index + 1} - ${player}`;
-
+      <button
+        class="delete-btn"
+        onclick="removePlayer(${index})">
+        🗑️
+      </button>
+    `;
 
     container.appendChild(div);
 
@@ -92,93 +72,88 @@ function displayPlayers() {
 }
 
 
-/* رسم الروليت */
+// حذف لاعب
+function removePlayer(index) {
 
+  if (spinning) {
+    alert("استنى لحد ما الروليت تخلص!");
+    return;
+  }
+
+  const removedPlayer = players[index];
+
+  players.splice(index, 1);
+
+  displayPlayers();
+
+  updateWheel();
+
+}
+
+
+// تحديث العجلة
 function updateWheel() {
 
-  const wheel =
-    document.getElementById("wheel");
+  const wheel = document.getElementById("wheel");
 
-
-  wheel.innerHTML =
-    '<div class="center">AX</div>';
-
+  wheel.innerHTML = `
+    <div class="center">AX</div>
+  `;
 
   if (players.length === 0) {
 
-    return;
+    wheel.style.background = "#111";
 
+    return;
   }
 
 
-  const angle =
-    360 / players.length;
-
+  const segment = 360 / players.length;
 
   const colors = [];
 
 
   players.forEach((player, index) => {
 
-    const start =
-      index * angle;
-
-    const end =
-      (index + 1) * angle;
-
+    const start = index * segment;
+    const end = (index + 1) * segment;
 
     const color =
-      wheelColors[
-        index % wheelColors.length
-      ];
-
+      wheelColors[index % wheelColors.length];
 
     colors.push(
       `${color} ${start}deg ${end}deg`
     );
 
 
-    const item =
-      document.createElement("div");
+    const name = document.createElement("div");
 
+    name.className = "wheel-name";
 
-    item.className =
-      "wheel-name";
-
-
-    item.innerText =
-      player;
+    name.innerText = player;
 
 
     const middle =
-      start + angle / 2;
+      start + segment / 2;
 
 
-    item.style.transform =
-      `
+    name.style.transform = `
       rotate(${middle}deg)
       translateY(-105px)
       rotate(-${middle}deg)
-      `;
+    `;
 
 
     if (players.length > 8) {
-
-      item.style.fontSize =
-        "11px";
-
+      name.style.fontSize = "11px";
     }
-
 
     if (players.length > 12) {
-
-      item.style.fontSize =
-        "9px";
-
+      name.style.fontSize = "9px";
     }
 
 
-    wheel.appendChild(item);
+    wheel.appendChild(name);
 
   });
 
@@ -189,25 +164,17 @@ function updateWheel() {
 }
 
 
-/* تشغيل الروليت */
-
+// تشغيل الروليت
 function spin() {
 
-  if (spinning) {
-
-    return;
-
-  }
+  if (spinning) return;
 
 
   if (players.length < 2) {
 
-    alert(
-      "لازم تضيف لاعبين على الأقل!"
-    );
+    alert("لازم تضيف لاعبين على الأقل!");
 
     return;
-
   }
 
 
@@ -215,9 +182,7 @@ function spin() {
 
 
   const winnerIndex =
-    Math.floor(
-      Math.random() * players.length
-    );
+    Math.floor(Math.random() * players.length);
 
 
   const segment =
@@ -226,11 +191,9 @@ function spin() {
 
   const target =
     360 * 6 +
-    (
-      360 -
+    (360 -
       winnerIndex * segment -
-      segment / 2
-    );
+      segment / 2);
 
 
   rotation += target;
@@ -249,9 +212,7 @@ function spin() {
     const winner =
       players[winnerIndex];
 
-
     showWinner(winner);
-
 
     spinning = false;
 
@@ -260,17 +221,10 @@ function spin() {
 }
 
 
-/* رسالة الفائز */
-
+// رسالة الفوز
 function showWinner(winner) {
 
-  const winnerText =
-    document.getElementById(
-      "winnerText"
-    );
-
-
-  winnerText.innerHTML =
+  document.getElementById("winnerText").innerHTML =
     `
     🎉 <strong>${winner}</strong>
     <br>
@@ -286,8 +240,7 @@ function showWinner(winner) {
 }
 
 
-/* إغلاق الرسالة */
-
+// إغلاق رسالة الفوز
 function closePopup() {
 
   document
