@@ -1,251 +1,82 @@
-let players = [];
-let rotation = 0;
-let spinning = false;
 
-// ألوان مختلفة لكل لاعب - بدون أزرق
-const wheelColors = [
-  "#e53935",
-  "#ff8f00",
-  "#8e24aa",
-  "#43a047",
-  "#f4511e",
-  "#d81b60",
-  "#6d4c41",
-  "#00897b",
-  "#c0ca33",
-  "#5e35b1"
-];
+const GOOGLE_SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbwUDGtj5k2JkhuQgtvU-A21hftHqCLUMarVlmboyj7aQ8lQaaY23-jg4oR2wQ1zWW3c/exec";
 
+const cards = document.querySelectorAll(".game-card");
+const selectedGame = document.getElementById("selectedGame");
+const form = document.getElementById("registrationForm");
+const statusMessage = document.getElementById("statusMessage");
+const submitBtn = document.getElementById("submitBtn");
 
-// إضافة لاعب
-function addPlayer() {
-
-  const input = document.getElementById("playerName");
-  const name = input.value.trim();
-
-  if (name === "") {
-    alert("اكتب اسم اللاعب أولاً!");
-    return;
-  }
-
-  if (players.includes(name)) {
-    alert("اللاعب ده موجود بالفعل!");
-    return;
-  }
-
-  players.push(name);
-
-  input.value = "";
-
-  displayPlayers();
-  updateWheel();
-}
-
-
-// عرض اللاعبين
-function displayPlayers() {
-
-  const container = document.getElementById("players");
-
-  container.innerHTML = "";
-
-  players.forEach((player, index) => {
-
-    const div = document.createElement("div");
-
-    div.className = "player";
-
-    div.innerHTML = `
-      <span>${index + 1} - ${player}</span>
-
-      <button
-        class="delete-btn"
-        onclick="removePlayer(${index})">
-        🗑️
-      </button>
-    `;
-
-    container.appendChild(div);
-
+cards.forEach(card => {
+  card.addEventListener("click", () => {
+    cards.forEach(item => item.classList.remove("selected"));
+    card.classList.add("selected");
+    selectedGame.value = card.dataset.game;
   });
+});
 
-}
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
+  const playerName =
+    document.getElementById("playerName").value.trim();
 
-// حذف لاعب
-function removePlayer(index) {
+  const playerId =
+    document.getElementById("playerId").value.trim();
 
-  if (spinning) {
-    alert("استنى لحد ما الروليت تخلص!");
+  if (!playerName || !playerId) {
+    statusMessage.textContent = "اكتب الاسم والـ ID أولاً";
+    statusMessage.style.color = "#ff263d";
     return;
   }
 
-  const removedPlayer = players[index];
+  const data = {
+    game: selectedGame.value,
+    playerName: playerName,
+    playerId: playerId,
+    submittedAt: new Date().toLocaleString("ar-EG")
+  };
 
-  players.splice(index, 1);
+  submitBtn.disabled = true;
+  submitBtn.textContent = "جاري الإرسال...";
 
-  displayPlayers();
+  try {
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(data)
+    });
 
-  updateWheel();
+    statusMessage.textContent =
+      "تم إرسال طلبك، انتظر تأكيد المنظم";
 
-}
+    statusMessage.style.color = "#38df85";
 
+    form.reset();
 
-// تحديث العجلة
-function updateWheel() {
+    selectedGame.value = "PUBG MOBILE";
 
-  const wheel = document.getElementById("wheel");
+    cards.forEach(card => {
+      card.classList.toggle(
+        "selected",
+        card.dataset.game === "PUBG MOBILE"
+      );
+    });
 
-  wheel.innerHTML = `
-    <div class="center">AX</div>
-  `;
+  } catch (error) {
+    statusMessage.textContent =
+      "حصل خطأ، حاول مرة أخرى";
 
-  if (players.length === 0) {
+    statusMessage.style.color = "#ff263d";
 
-    wheel.style.background = "#111";
+    console.error(error);
 
-    return;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "إرسال طلب التسجيل";
   }
-
-
-  const segment = 360 / players.length;
-
-  const colors = [];
-
-
-  players.forEach((player, index) => {
-
-    const start = index * segment;
-    const end = (index + 1) * segment;
-
-    const color =
-      wheelColors[index % wheelColors.length];
-
-    colors.push(
-      `${color} ${start}deg ${end}deg`
-    );
-
-
-    const name = document.createElement("div");
-
-    name.className = "wheel-name";
-
-    name.innerText = player;
-
-
-    const middle =
-      start + segment / 2;
-
-
-    name.style.transform = `
-      rotate(${middle}deg)
-      translateY(-105px)
-      rotate(-${middle}deg)
-    `;
-
-
-    if (players.length > 8) {
-      name.style.fontSize = "11px";
-    }
-
-    if (players.length > 12) {
-      name.style.fontSize = "9px";
-    }
-
-
-    wheel.appendChild(name);
-
-  });
-
-
-  wheel.style.background =
-    `conic-gradient(${colors.join(",")})`;
-
-}
-
-
-// تشغيل الروليت
-function spin() {
-
-  if (spinning) return;
-
-
-  if (players.length < 2) {
-
-    alert("لازم تضيف لاعبين على الأقل!");
-
-    return;
-  }
-
-
-  spinning = true;
-
-
-  const winnerIndex =
-    Math.floor(Math.random() * players.length);
-
-
-  const segment =
-    360 / players.length;
-
-
-  const target =
-    360 * 6 +
-    (360 -
-      winnerIndex * segment -
-      segment / 2);
-
-
-  rotation += target;
-
-
-  const wheel =
-    document.getElementById("wheel");
-
-
-  wheel.style.transform =
-    `rotate(${rotation}deg)`;
-
-
-  setTimeout(() => {
-
-    const winner =
-      players[winnerIndex];
-
-    showWinner(winner);
-
-    spinning = false;
-
-  }, 5000);
-
-}
-
-
-// رسالة الفوز
-function showWinner(winner) {
-
-  document.getElementById("winnerText").innerHTML =
-    `
-    🎉 <strong>${winner}</strong>
-    <br>
-    !  يلا يانحس
-    `;
-
-
-  document
-    .getElementById("popup")
-    .classList
-    .add("show");
-
-}
-
-
-// إغلاق رسالة الفوز
-function closePopup() {
-
-  document
-    .getElementById("popup")
-    .classList
-    .remove("show");
-
-}
+});
