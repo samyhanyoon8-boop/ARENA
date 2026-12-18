@@ -1,135 +1,115 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090d">
+  <meta name="theme-color" content="#090909">
   <title>KAPOO TOURNAMENTS</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header class="topbar">
-  <a class="brand" href="#">
-    <span class="brand-mark">K</span>
-    <span>KAPOO <b>TOURNAMENTS</b></span>
-  </a>
+  <div class="ambient ambient-red"></div>
 
-  <span class="live-label">● التسجيل مفتوح</span>
-</header>
+  <header class="header">
+    <a class="brand" href="#">
+      <span class="brand-logo">K</span>
+      <span class="brand-name">KAPOO <b>TOURNAMENTS</b></span>
+    </a>
+    <span class="open-status"><i></i> التسجيل مفتوح</span>
+  </header>
 
-<main class="container">
+  <main class="main">
+    <section class="hero">
+      <div class="hero-kicker">بطولات الألعاب الإلكترونية</div>
+      <h1>مستعد تدخل <em>المنافسة؟</em></h1>
+      <p>اختار لعبتك، سجّل بياناتك، واستعد للتحدي.</p>
+    </section>
 
-  <section class="hero">
-    <div class="eyebrow">YOUR GAME. YOUR GLORY.</div>
+    <section class="register-card">
 
-    <h1>سجّل في <span>بطولتك</span></h1>
-
-    <p>
-      اختار لعبتك واكتب بياناتك وشارك في البطولة.
-    </p>
-  </section>
-
-  <section class="games-section">
-
-    <h2>🎮 اختار اللعبة</h2>
-
-    <div class="games-grid">
-
-      <button
-        type="button"
-        class="game-card selected"
-        data-game="PUBG MOBILE">
-
-        <span class="game-icon pubg">P</span>
-        <span>PUBG MOBILE</span>
-        <small>باتل رويال</small>
-
-      </button>
-
-      <button
-        type="button"
-        class="game-card"
-        data-game="FREE FIRE">
-
-        <span class="game-icon fire">F</span>
-        <span>FREE FIRE</span>
-        <small>فايت وسرعة</small>
-
-      </button>
-
-      <button
-        type="button"
-        class="game-card"
-        data-game="eFOOTBALL / PES">
-
-        <span class="game-icon football">⚽</span>
-        <span>eFOOTBALL</span>
-        <small>كرة القدم</small>
-
-      </button>
-
-    </div>
-
-  </section>
-
-  <section class="form-section">
-
-    <h2>📝 بيانات اللاعب</h2>
-
-    <form id="registrationForm">
-
-      <input
-        type="hidden"
-        id="selectedGame"
-        value="PUBG MOBILE">
-
-      <label for="playerName">
-        اسمك داخل اللعبة
-      </label>
-
-      <input
-        type="text"
-        id="playerName"
-        placeholder="اكتب اسم اللاعب"
-        maxlength="40"
-        required>
-
-      <label for="playerId">
-        ID اللاعب
-      </label>
-
-      <input
-        type="text"
-        id="playerId"
-        placeholder="اكتب الـ ID"
-        maxlength="40"
-        required>
-
-      <button type="submit" id="submitBtn">
-        إرسال طلب التسجيل
-      </button>
-
-      <div
-        id="statusMessage"
-        role="status"
-        aria-live="polite">
+      <div class="section-title">
+        <span class="number">01</span>
+        <div>
+          <h2>اختار اللعبة</h2>
+          <p>حدد اللعبة اللي هتشارك بيها</p>
+        </div>
       </div>
 
-    </form>
+      <div class="games">
+        <button class="game-card active" type="button" data-game="PUBG Mobile">
+          <span class="game-symbol">🎯</span>
+          <strong>PUBG MOBILE</strong>
+          <small>باتل رويال</small>
+          <span class="selected-mark">✓</span>
+        </button>
 
-  </section>
+        <button class="game-card" type="button" data-game="Free Fire">
+          <span class="game-symbol">🔥</span>
+          <strong>FREE FIRE</strong>
+          <small>فايت وسرعة</small>
+          <span class="selected-mark">✓</span>
+        </button>
 
-</main>
+        <button class="game-card" type="button" data-game="eFootball">
+          <span class="game-symbol">⚽</span>
+          <strong>eFOOTBALL</strong>
+          <small>كرة القدم</small>
+          <span class="selected-mark">✓</span>
+        </button>
+      </div>
 
-<footer>
-  <h3>KAPOO <span>TOURNAMENTS</span></h3>
-  <p>© 2026 جميع الحقوق محفوظة</p>
-</footer>
+      <div class="section-title details-title">
+        <span class="number">02</span>
+        <div>
+          <h2>بيانات اللاعب</h2>
+          <p>اكتب بياناتك زي ما هي داخل اللعبة</p>
+        </div>
+      </div>
 
-<script src="script.js"></script>
+      <form id="registrationForm">
 
+        <label for="playerName">اسم اللاعب</label>
+        <input id="playerName" type="text"
+          placeholder="اكتب اسمك داخل اللعبة" required>
+
+        <label for="playerId">Player ID</label>
+        <input id="playerId" type="text"
+          placeholder="اكتب الـ ID الخاص بيك" required>
+
+        <label for="tournament">نوع البطولة</label>
+        <select id="tournament" required>
+          <option value="">اختار نوع البطولة</option>
+          <option value="فردي">بطولة فردي</option>
+          <option value="ثنائي">بطولة ثنائي</option>
+          <option value="سكواد">بطولة سكواد</option>
+        </select>
+
+        <button class="submit-button" type="submit">
+          <span>إرسال طلب التسجيل</span>
+          <b>←</b>
+        </button>
+
+        <p class="form-note">
+          راجع بياناتك كويس قبل إرسال الطلب.
+        </p>
+      </form>
+
+      <div id="result" class="result" role="status"></div>
+
+    </section>
+
+    <aside class="notice">
+      <span>!</span>
+      <p>إرسال الطلب لا يؤكد اشتراكك تلقائيًا. تأكيد المشاركة بعد مراجعة الإدارة.</p>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">KAPOO <span>TOURNAMENTS</span></div>
+    <p>© 2026 KAPOO TOURNAMENTS</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
