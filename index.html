@@ -1,74 +1,135 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arena X Roulette</title>
+  <meta name="theme-color" content="#09090d">
+  <title>KAPOO TOURNAMENTS</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <div class="container">
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-mark">K</span>
+    <span>KAPOO <b>TOURNAMENTS</b></span>
+  </a>
 
-    <div class="arena-title">
-      <div class="red-glow"></div>
-      <h1>ARENA X</h1>
-      <div class="subtitle">ROULETTE</div>
+  <span class="live-label">● التسجيل مفتوح</span>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="eyebrow">YOUR GAME. YOUR GLORY.</div>
+
+    <h1>سجّل في <span>بطولتك</span></h1>
+
+    <p>
+      اختار لعبتك واكتب بياناتك وشارك في البطولة.
+    </p>
+  </section>
+
+  <section class="games-section">
+
+    <h2>🎮 اختار اللعبة</h2>
+
+    <div class="games-grid">
+
+      <button
+        type="button"
+        class="game-card selected"
+        data-game="PUBG MOBILE">
+
+        <span class="game-icon pubg">P</span>
+        <span>PUBG MOBILE</span>
+        <small>باتل رويال</small>
+
+      </button>
+
+      <button
+        type="button"
+        class="game-card"
+        data-game="FREE FIRE">
+
+        <span class="game-icon fire">F</span>
+        <span>FREE FIRE</span>
+        <small>فايت وسرعة</small>
+
+      </button>
+
+      <button
+        type="button"
+        class="game-card"
+        data-game="eFOOTBALL / PES">
+
+        <span class="game-icon football">⚽</span>
+        <span>eFOOTBALL</span>
+        <small>كرة القدم</small>
+
+      </button>
+
     </div>
 
-    <div class="roulette-area">
-      <div class="pointer">▼</div>
+  </section>
 
-      <div id="wheel" class="wheel">
-        <div class="center">AX</div>
-      </div>
-    </div>
+  <section class="form-section">
 
-    <div class="controls">
+    <h2>📝 بيانات اللاعب</h2>
+
+    <form id="registrationForm">
 
       <input
-        id="playerName"
+        type="hidden"
+        id="selectedGame"
+        value="PUBG MOBILE">
+
+      <label for="playerName">
+        اسمك داخل اللعبة
+      </label>
+
+      <input
         type="text"
+        id="playerName"
         placeholder="اكتب اسم اللاعب"
-        onkeydown="if(event.key === 'Enter') addPlayer()"
-      >
+        maxlength="40"
+        required>
 
-      <button onclick="addPlayer()">إضافة لاعب</button>
+      <label for="playerId">
+        ID اللاعب
+      </label>
 
-      <div id="players"></div>
+      <input
+        type="text"
+        id="playerId"
+        placeholder="اكتب الـ ID"
+        maxlength="40"
+        required>
 
-      <button class="spin-btn" onclick="spin()">
-        🎯 ابدأ الروليت
+      <button type="submit" id="submitBtn">
+        إرسال طلب التسجيل
       </button>
 
-    </div>
-
-  </div>
-
-  <div id="popup" class="popup">
-
-    <div class="popup-content">
-
-      <div class="trophy">🏆</div>
-
-      <h2>خسرت!</h2>
-
-      <p id="winnerText"></p>
-
-      <div class="coins">
-         🪙 فرصه تانيه بق
+      <div
+        id="statusMessage"
+        role="status"
+        aria-live="polite">
       </div>
 
-      <button onclick="closePopup()">
-        استمرار
-      </button>
+    </form>
 
-    </div>
+  </section>
 
-  </div>
+</main>
 
-  <script src="script.js"></script>
+<footer>
+  <h3>KAPOO <span>TOURNAMENTS</span></h3>
+  <p>© 2026 جميع الحقوق محفوظة</p>
+</footer>
+
+<script src="script.js"></script>
 
 </body>
 </html>
