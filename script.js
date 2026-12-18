@@ -1,82 +1,69 @@
+const BOT_TOKEN = "9254939772:AAHXYHNI9vV-0A9ZKnZZu97xJDmGdW8OI2Y";
+const CHAT_ID = "8939473750";
 
-const GOOGLE_SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycbwUDGtj5k2JkhuQgtvU-A21hftHqCLUMarVlmboyj7aQ8lQaaY23-jg4oR2wQ1zWW3c/exec";
+let selectedGame = "PUBG Mobile";
 
-const cards = document.querySelectorAll(".game-card");
-const selectedGame = document.getElementById("selectedGame");
-const form = document.getElementById("registrationForm");
-const statusMessage = document.getElementById("statusMessage");
-const submitBtn = document.getElementById("submitBtn");
+document.querySelectorAll(".game-card").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".game-card").forEach(b =>
+      b.classList.remove("selected")
+    );
 
-cards.forEach(card => {
-  card.addEventListener("click", () => {
-    cards.forEach(item => item.classList.remove("selected"));
-    card.classList.add("selected");
-    selectedGame.value = card.dataset.game;
+    btn.classList.add("selected");
+    selectedGame = btn.dataset.game;
   });
 });
 
-form.addEventListener("submit", async (e) => {
+document.getElementById("registrationForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  const playerName =
-    document.getElementById("playerName").value.trim();
+  const name = document.getElementById("playerName").value.trim();
+  const id = document.getElementById("playerId").value.trim();
+  const tournament = document.getElementById("tournament").value;
+  const result = document.getElementById("result");
 
-  const playerId =
-    document.getElementById("playerId").value.trim();
-
-  if (!playerName || !playerId) {
-    statusMessage.textContent = "اكتب الاسم والـ ID أولاً";
-    statusMessage.style.color = "#ff263d";
+  if (!name || !id || !tournament) {
+    result.textContent = "من فضلك أكمل البيانات";
+    result.className = "result show error";
     return;
   }
 
-  const data = {
-    game: selectedGame.value,
-    playerName: playerName,
-    playerId: playerId,
-    submittedAt: new Date().toLocaleString("ar-EG")
-  };
+  const message =
+`🏆 طلب تسجيل بطولة جديد
 
-  submitBtn.disabled = true;
-  submitBtn.textContent = "جاري الإرسال...";
+🎮 اللعبة: ${selectedGame}
+👤 اللاعب: ${name}
+🆔 ID: ${id}
+🏅 البطولة: ${tournament}`;
+
+  result.textContent = "جاري إرسال طلب التسجيل...";
+  result.className = "result show";
 
   try {
-    await fetch(GOOGLE_SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
-      body: JSON.stringify(data)
-    });
+    const response = await fetch(
+      `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          text: message
+        })
+      }
+    );
 
-    statusMessage.textContent =
-      "تم إرسال طلبك، انتظر تأكيد المنظم";
+    const data = await response.json();
 
-    statusMessage.style.color = "#38df85";
+    if (!data.ok) throw new Error(data.description);
 
-    form.reset();
-
-    selectedGame.value = "PUBG MOBILE";
-
-    cards.forEach(card => {
-      card.classList.toggle(
-        "selected",
-        card.dataset.game === "PUBG MOBILE"
-      );
-    });
+    result.textContent = "✅ تم إرسال طلب التسجيل بنجاح!";
+    result.className = "result show success";
+    e.target.reset();
 
   } catch (error) {
-    statusMessage.textContent =
-      "حصل خطأ، حاول مرة أخرى";
-
-    statusMessage.style.color = "#ff263d";
-
-    console.error(error);
-
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = "إرسال طلب التسجيل";
+    result.textContent = "❌ فشل الإرسال: " + error.message;
+    result.className = "result show error";
   }
 });
